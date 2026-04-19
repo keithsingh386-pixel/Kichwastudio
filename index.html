@@ -1,0 +1,1458 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>KICHWA STUDIO — Brand Identity System</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=IBM+Plex+Mono:wght@300;400;500&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <style>
+    /* ── RESET ── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    /* ── TOKENS ── */
+    :root {
+      --ink:        #0f0d0a;
+      --cream:      #f5f0e8;
+      --terra:      #c4622d;
+      --terra-lt:   #e07a45;
+      --yellow:     #f0c040;
+      --sage:       #7a9e7e;
+      --muted:      #7a6f62;
+      --border:     rgba(15,13,10,0.12);
+      --mono:       'IBM Plex Mono', monospace;
+      --serif:      'Playfair Display', Georgia, serif;
+      --sans:       'Outfit', sans-serif;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--sans);
+      background: var(--cream);
+      color: var(--ink);
+      overflow-x: hidden;
+    }
+
+    /* ── CURSOR ── */
+    body { cursor: none; }
+    #cursor {
+      position: fixed;
+      width: 12px; height: 12px;
+      background: var(--terra);
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 9999;
+      transform: translate(-50%, -50%);
+      transition: transform 0.1s, width 0.3s, height 0.3s, background 0.3s;
+      mix-blend-mode: multiply;
+    }
+    #cursor.big {
+      width: 48px; height: 48px;
+      background: var(--yellow);
+    }
+
+    /* ── SECTION UTILITY ── */
+    section { position: relative; }
+    .container {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 0 2.5rem;
+    }
+
+    /* ━━━━━━━━━━━━━━━━━━━━━━
+       1. COVER
+    ━━━━━━━━━━━━━━━━━━━━━━ */
+    .cover {
+      min-height: 100vh;
+      background: var(--ink);
+      display: grid;
+      grid-template-rows: auto 1fr auto;
+      padding: 2.5rem;
+      overflow: hidden;
+      position: relative;
+    }
+
+    /* Grain */
+    .cover::before {
+      content:'';
+      position:absolute; inset:0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      opacity: 0.06;
+      pointer-events:none;
+    }
+
+    /* Big K watermark */
+    .cover-watermark {
+      position: absolute;
+      right: -60px; bottom: -80px;
+      font-family: var(--serif);
+      font-size: 42vw;
+      line-height: 0.85;
+      color: rgba(196,98,45,0.07);
+      pointer-events: none;
+      user-select: none;
+      letter-spacing: -0.05em;
+    }
+
+    .cover-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: relative; z-index:2;
+    }
+    .cover-tag {
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      color: rgba(245,240,232,0.4);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+    .cover-num {
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      color: rgba(245,240,232,0.4);
+    }
+
+    .cover-body {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      position: relative; z-index:2;
+      padding: 4rem 0;
+    }
+
+    .cover-eyebrow {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--terra);
+      margin-bottom: 2rem;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+    .cover-eyebrow::before {
+      content: '';
+      display: block;
+      width: 40px; height: 1px;
+      background: var(--terra);
+    }
+
+    .cover-title {
+      font-family: var(--serif);
+      font-size: clamp(5rem, 12vw, 11rem);
+      line-height: 0.9;
+      letter-spacing: -0.03em;
+      color: var(--cream);
+      animation: coverIn 1s cubic-bezier(0.16,1,0.3,1) both;
+    }
+    .cover-title em {
+      font-style: italic;
+      color: var(--terra);
+    }
+
+    .cover-sub {
+      margin-top: 3rem;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 2rem;
+      flex-wrap: wrap;
+    }
+    .cover-desc {
+      font-size: 1rem;
+      color: rgba(245,240,232,0.6);
+      max-width: 400px;
+      line-height: 1.7;
+      font-weight: 300;
+    }
+    .cover-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      border: 1px solid rgba(245,240,232,0.15);
+      border-radius: 100px;
+      padding: 0.6rem 1.2rem;
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      color: rgba(245,240,232,0.5);
+      letter-spacing: 0.08em;
+    }
+    .pill-dot {
+      width: 6px; height: 6px;
+      background: var(--yellow);
+      border-radius: 50%;
+      animation: blink 2s infinite;
+    }
+    @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.2} }
+
+    .cover-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      position: relative; z-index:2;
+    }
+    .cover-scroll {
+      font-family: var(--mono);
+      font-size: 0.65rem;
+      color: rgba(245,240,232,0.3);
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+    .scroll-line {
+      width: 1px; height: 40px;
+      background: rgba(245,240,232,0.2);
+      animation: scrollPulse 2s ease-in-out infinite;
+    }
+    @keyframes scrollPulse {
+      0%,100%{ height: 40px; opacity:0.2 }
+      50%{ height: 60px; opacity:0.5 }
+    }
+
+    @keyframes coverIn {
+      from { opacity:0; transform: translateY(40px); }
+      to   { opacity:1; transform: translateY(0); }
+    }
+
+    /* ━━━━━━━━━━━━━━━━━━━━━━
+       2. BRAND STORY
+    ━━━━━━━━━━━━━━━━━━━━━━ */
+    .story {
+      background: var(--cream);
+      padding: 8rem 0;
+    }
+    .story-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.6fr;
+      gap: 6rem;
+      align-items: start;
+    }
+    .story-label {
+      font-family: var(--mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+    }
+    .story-label::after {
+      content:'';
+      flex:1;
+      height:1px;
+      background: var(--border);
+    }
+    .story-index {
+      font-family: var(--serif);
+      font-size: 8rem;
+      line-height: 1;
+      color: rgba(196,98,45,0.12);
+      letter-spacing: -0.05em;
+      margin-top: 1rem;
+    }
+    .story-heading {
+      font-family: var(--serif);
+      font-size: clamp(2.2rem, 4vw, 3.4rem);
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+      margin-bottom: 2rem;
+    }
+    .story-heading em { font-style: italic; color: var(--terra); }
+    .story-body {
+      font-size: 1rem;
+      line-height: 1.8;
+      color: var(--muted);
+      font-weight: 300;
+      margin-bottom: 1.5rem;
+    }
+    .story-body strong { color: var(--ink); font-weight: 600; }
+
+    .kiswahili-box {
+      margin-top: 2.5rem;
+      border-left: 3px solid var(--terra);
+      padding: 1.5rem 2rem;
+      background: rgba(196,98,45,0.05);
+      border-radius: 0 12px 12px 0;
+    }
+    .kw-word {
+      font-family: var(--serif);
+      font-size: 2.2rem;
+      font-weight: 700;
+      color: var(--terra);
+      letter-spacing: -0.02em;
+    }
+    .kw-lang {
+      font-family: var(--mono);
+      font-size: 0.65rem;
+      color: var(--muted);
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      margin: 0.3rem 0;
+    }
+    .kw-meaning {
+      font-size: 0.95rem;
+      color: var(--ink);
+      line-height: 1.6;
+    }
+
+    /* ━━━━━━━━━━━━━━━━━━━━━━
+       3. LOGO SYSTEM
+    ━━━━━━━━━━━━━━━━━━━━━━ */
+    .logo-section {
+      background: var(--ink);
+      padding: 8rem 0;
+    }
+    .section-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      margin-bottom: 5rem;
+      border-bottom: 1px solid rgba(245,240,232,0.1);
+      padding-bottom: 2rem;
+    }
+    .section-header-dark .sh-label {
+      font-family: var(--mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: rgba(245,240,232,0.35);
+    }
+    .section-header-dark .sh-title {
+      font-family: var(--serif);
+      font-size: clamp(1.8rem, 3vw, 2.5rem);
+      color: var(--cream);
+      letter-spacing: -0.02em;
+    }
+
+    .logo-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5px;
+    }
+    .logo-cell {
+      aspect-ratio: 4/3;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 1.5rem;
+      padding: 2.5rem;
+      position: relative;
+    }
+    .lc-dark  { background: #0f0d0a; }
+    .lc-terra { background: var(--terra); }
+    .lc-cream { background: var(--cream); }
+    .lc-yellow{ background: var(--yellow); }
+    .lc-sage  { background: var(--sage); }
+    .lc-mid   { background: #1e1a15; }
+
+    /* The actual logo mark */
+    .logo-mark {
+      display: flex;
+      align-items: center;
+      gap: 0.4em;
+    }
+    .lm-symbol {
+      width: 44px; height: 44px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--serif);
+      font-weight: 900;
+      font-size: 1.6rem;
+      letter-spacing: -0.05em;
+      flex-shrink: 0;
+    }
+    .lm-wordmark {
+      font-family: var(--serif);
+      font-weight: 700;
+      font-size: 1.1rem;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      line-height: 1.1;
+    }
+    .lm-sub {
+      font-family: var(--mono);
+      font-size: 0.5rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      opacity: 0.6;
+      display: block;
+      margin-top: 2px;
+    }
+
+    /* Colour variants */
+    .on-dark .lm-symbol  { background: var(--terra); color: var(--cream); }
+    .on-dark .lm-wordmark{ color: var(--cream); }
+    .on-terra .lm-symbol { background: var(--cream); color: var(--terra); }
+    .on-terra .lm-wordmark{ color: var(--cream); }
+    .on-cream .lm-symbol { background: var(--terra); color: var(--cream); }
+    .on-cream .lm-wordmark{ color: var(--ink); }
+    .on-yellow .lm-symbol{ background: var(--ink); color: var(--yellow); }
+    .on-yellow .lm-wordmark{ color: var(--ink); }
+    .on-sage .lm-symbol  { background: var(--cream); color: var(--sage); }
+    .on-sage .lm-wordmark{ color: var(--cream); }
+    .on-mid .lm-symbol   { background: var(--yellow); color: var(--ink); }
+    .on-mid .lm-wordmark { color: var(--cream); }
+
+    .logo-cell-label {
+      font-family: var(--mono);
+      font-size: 0.6rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      opacity: 0.4;
+      position: absolute;
+      bottom: 1rem;
+      left: 1.5rem;
+    }
+
+    /* Monogram display */
+    .monogram-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1px;
+      margin-top: 1.5px;
+    }
+    .mono-cell {
+      aspect-ratio: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #181410;
+    }
+    .mono-letter {
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: clamp(3rem, 5vw, 5rem);
+      font-weight: 700;
+      line-height: 1;
+    }
+    .ml-terra  { color: var(--terra); }
+    .ml-yellow { color: var(--yellow); }
+    .ml-cream  { color: var(--cream); }
+    .ml-sage   { color: var(--sage); }
+
+    /* ━━━━━━━━━━━━━━━━━━━━━━
+       4. COLOUR PALETTE
+    ━━━━━━━━━━━━━━━━━━━━━━ */
+    .palette-section {
+      background: var(--cream);
+      padding: 8rem 0;
+    }
+    .palette-section .section-header {
+      border-bottom-color: var(--border);
+    }
+    .palette-section .sh-label { color: var(--muted); }
+    .palette-section .sh-title { color: var(--ink); }
+
+    .palette-strip {
+      display: flex;
+      height: 220px;
+      border-radius: 16px;
+      overflow: hidden;
+      margin-bottom: 3rem;
+    }
+    .ps-swatch {
+      flex: 1;
+      position: relative;
+      transition: flex 0.4s cubic-bezier(0.16,1,0.3,1);
+      cursor: pointer;
+    }
+    .ps-swatch:hover { flex: 2.5; }
+    .ps-info {
+      position: absolute;
+      bottom: 1.2rem;
+      left: 1.2rem;
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+    .ps-swatch:hover .ps-info { opacity: 1; }
+    .ps-name {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      display: block;
+    }
+    .ps-hex {
+      font-family: var(--mono);
+      font-size: 0.65rem;
+      opacity: 0.6;
+    }
+
+    .palette-cards {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 1.5rem;
+    }
+    .pc {
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+    .pc-swatch { height: 80px; }
+    .pc-info { padding: 1rem; }
+    .pc-name {
+      font-family: var(--sans);
+      font-weight: 600;
+      font-size: 0.82rem;
+      margin-bottom: 0.25rem;
+    }
+    .pc-hex {
+      font-family: var(--mono);
+      font-size: 0.68rem;
+      color: var(--muted);
+    }
+    .pc-role {
+      font-size: 0.7rem;
+      color: var(--muted);
+      margin-top: 0.3rem;
+      line-height: 1.4;
+    }
+
+    /* ━━━━━━━━━━━━━━━━━━━━━━
+       5. TYPOGRAPHY
+    ━━━━━━━━━━━━━━━━━━━━━━ */
+    .type-section {
+      background: #f0ebe0;
+      padding: 8rem 0;
+      border-top: 1px solid var(--border);
+    }
+    .type-display {
+      font-family: var(--serif);
+      font-size: clamp(4rem, 9vw, 8rem);
+      font-weight: 900;
+      line-height: 0.9;
+      letter-spacing: -0.04em;
+      color: var(--ink);
+      overflow: hidden;
+    }
+    .type-display em { color: var(--terra); font-style: italic; }
+    .type-display span { color: var(--terra); }
+
+    .type-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      margin-top: 5rem;
+    }
+    .type-specimen {
+      border-top: 1px solid var(--border);
+      padding-top: 2rem;
+    }
+    .ts-label {
+      font-family: var(--mono);
+      font-size: 0.65rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 1.5rem;
+      display: flex;
+      justify-content: space-between;
+    }
+    .ts-name {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--ink);
+      margin-bottom: 0.3rem;
+    }
+    .ts-sample-serif {
+      font-family: var(--serif);
+      font-size: 2.4rem;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+      font-weight: 700;
+      margin: 1rem 0;
+    }
+    .ts-sample-mono {
+      font-family: var(--mono);
+      font-size: 1.1rem;
+      line-height: 1.6;
+      color: var(--muted);
+      font-weight: 300;
+      margin: 1rem 0;
+    }
+    .ts-weights {
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+      margin-top: 1.5rem;
+    }
+    .tw {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 0.5rem;
+    }
+    .tw-sample { font-family: var(--serif); font-size: 1.1rem; }
+    .tw-meta { font-family: var(--mono); font-size: 0.62rem; color: var(--muted); }
+
+    /* ━━━━━━━━━━━━━━━━━━━━━━
+       6. AI PROCESS
+    ━━━━━━━━━━━━━━━━━━━━━━ */
+    .process-section {
+      background: var(--ink);
+      padding: 8rem 0;
+    }
+    .process-intro {
+      max-width: 600px;
+      margin-bottom: 5rem;
+    }
+    .process-intro p {
+      font-size: 1rem;
+      color: rgba(245,240,232,0.55);
+      line-height: 1.8;
+      font-weight: 300;
+      margin-top: 1rem;
+    }
+
+    .process-steps {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1px;
+      background: rgba(245,240,232,0.06);
+    }
+    .ps-step {
+      background: var(--ink);
+      padding: 2.5rem 2rem;
+      position: relative;
+      transition: background 0.3s;
+    }
+    .ps-step:hover { background: #181410; }
+    .ps-num {
+      font-family: var(--mono);
+      font-size: 0.62rem;
+      letter-spacing: 0.15em;
+      color: var(--terra);
+      margin-bottom: 1.5rem;
+    }
+    .ps-arrow {
+      position: absolute;
+      top: 50%; right: -1rem;
+      transform: translateY(-50%);
+      font-size: 1.2rem;
+      color: rgba(245,240,232,0.1);
+      z-index: 2;
+    }
+    .ps-icon {
+      font-size: 2rem;
+      margin-bottom: 1rem;
+    }
+    .ps-title {
+      font-family: var(--serif);
+      font-size: 1.1rem;
+      color: var(--cream);
+      margin-bottom: 0.8rem;
+      font-weight: 700;
+    }
+    .ps-desc {
+      font-size: 0.82rem;
+      color: rgba(245,240,232,0.45);
+      line-height: 1.65;
+      font-weight: 300;
+    }
+    .ps-tool {
+      display: inline-block;
+      margin-top: 1.2rem;
+      font-family: var(--mono);
+      font-size: 0.62rem;
+      letter-spacing: 0.1em;
+      color: var(--yellow);
+      background: rgba(240,192,64,0.1);
+      border-radius: 4px;
+      padding: 0.25rem 0.6rem;
+    }
+
+    /* Prompt display */
+    .prompt-box {
+      margin-top: 5rem;
+      border: 1px solid rgba(245,240,232,0.08);
+      border-radius: 16px;
+      overflow: hidden;
+    }
+    .pb-header {
+      background: rgba(245,240,232,0.04);
+      padding: 1rem 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      border-bottom: 1px solid rgba(245,240,232,0.06);
+    }
+    .pb-dot { width:10px; height:10px; border-radius:50%; }
+    .pb-title {
+      font-family: var(--mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: rgba(245,240,232,0.35);
+      margin-left: 0.5rem;
+    }
+    .pb-body {
+      padding: 2rem 1.5rem;
+      font-family: var(--mono);
+      font-size: 0.82rem;
+      line-height: 1.8;
+      color: rgba(245,240,232,0.6);
+    }
+    .pb-body .prompt-key { color: var(--terra); }
+    .pb-body .prompt-val { color: var(--yellow); }
+
+    /* ━━━━━━━━━━━━━━━━━━━━━━
+       7. BRAND APPLICATIONS
+    ━━━━━━━━━━━━━━━━━━━━━━ */
+    .applications {
+      background: var(--cream);
+      padding: 8rem 0;
+    }
+
+    /* Business Card */
+    .app-row {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 4rem;
+      align-items: center;
+      margin-bottom: 6rem;
+    }
+    .app-row.reverse { direction: rtl; }
+    .app-row.reverse > * { direction: ltr; }
+
+    .biz-card {
+      aspect-ratio: 1.75;
+      border-radius: 16px;
+      padding: 2.5rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 30px 80px rgba(0,0,0,0.2);
+      position: relative;
+      overflow: hidden;
+    }
+    .bc-dark { background: var(--ink); }
+    .bc-terra { background: var(--terra); }
+
+    .bc-logo-area { display: flex; align-items: center; gap: 0.6rem; }
+    .bc-symbol {
+      width: 36px; height: 36px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--serif);
+      font-weight: 900;
+      font-size: 1.2rem;
+    }
+    .bc-dark .bc-symbol  { background: var(--terra); color: var(--cream); }
+    .bc-terra .bc-symbol { background: var(--cream); color: var(--terra); }
+    .bc-name {
+      font-family: var(--serif);
+      font-size: 0.9rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+    .bc-dark .bc-name  { color: var(--cream); }
+    .bc-terra .bc-name { color: var(--cream); }
+
+    .bc-contact { }
+    .bc-person {
+      font-family: var(--serif);
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin-bottom: 0.3rem;
+    }
+    .bc-dark .bc-person  { color: var(--cream); }
+    .bc-terra .bc-person { color: var(--cream); }
+    .bc-role {
+      font-family: var(--mono);
+      font-size: 0.6rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+    }
+    .bc-dark .bc-role  { color: rgba(245,240,232,0.5); }
+    .bc-terra .bc-role { color: rgba(245,240,232,0.7); }
+    .bc-details {
+      margin-top: 0.8rem;
+      font-family: var(--mono);
+      font-size: 0.62rem;
+      line-height: 1.7;
+    }
+    .bc-dark .bc-details  { color: rgba(245,240,232,0.45); }
+    .bc-terra .bc-details { color: rgba(245,240,232,0.75); }
+
+    /* Watermark on card */
+    .bc-watermark {
+      position: absolute;
+      right: -20px; bottom: -30px;
+      font-family: var(--serif);
+      font-size: 8rem;
+      font-weight: 900;
+      opacity: 0.05;
+      letter-spacing: -0.05em;
+      pointer-events: none;
+    }
+    .bc-dark .bc-watermark  { color: var(--cream); }
+    .bc-terra .bc-watermark { color: var(--cream); }
+
+    .app-info {}
+    .app-tag {
+      font-family: var(--mono);
+      font-size: 0.65rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--terra);
+      margin-bottom: 1rem;
+    }
+    .app-heading {
+      font-family: var(--serif);
+      font-size: 2rem;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      margin-bottom: 1rem;
+    }
+    .app-body {
+      font-size: 0.9rem;
+      color: var(--muted);
+      line-height: 1.75;
+      font-weight: 300;
+    }
+
+    /* Social banner */
+    .social-banner {
+      border-radius: 16px;
+      overflow: hidden;
+      background: var(--ink);
+      aspect-ratio: 16/5;
+      display: flex;
+      align-items: center;
+      padding: 2.5rem 3rem;
+      gap: 2rem;
+      position: relative;
+      box-shadow: 0 30px 80px rgba(0,0,0,0.2);
+    }
+    .sb-left { flex: 1; }
+    .sb-logo-big {
+      font-family: var(--serif);
+      font-size: clamp(2rem, 4vw, 3.5rem);
+      font-weight: 900;
+      color: var(--cream);
+      letter-spacing: -0.02em;
+      line-height: 1;
+    }
+    .sb-tagline {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--terra);
+      margin-top: 0.5rem;
+    }
+    .sb-right {
+      display: flex;
+      align-items: center;
+      gap: 2rem;
+    }
+    .sb-stat { text-align: center; }
+    .sb-num {
+      font-family: var(--serif);
+      font-size: 1.8rem;
+      font-weight: 900;
+      color: var(--yellow);
+    }
+    .sb-lbl {
+      font-family: var(--mono);
+      font-size: 0.58rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: rgba(245,240,232,0.4);
+      margin-top: 0.2rem;
+    }
+    .sb-divider { width:1px; height:40px; background: rgba(245,240,232,0.1); }
+    .sb-decor {
+      position: absolute;
+      right: 0; top: 0; bottom: 0;
+      width: 35%;
+      background: linear-gradient(90deg, transparent, rgba(196,98,45,0.15));
+    }
+
+    /* ━━━━━━━━━━━━━━━━━━━━━━
+       8. BRAND VALUES
+    ━━━━━━━━━━━━━━━━━━━━━━ */
+    .values {
+      background: var(--terra);
+      padding: 8rem 0;
+    }
+    .values .section-header { border-bottom-color: rgba(245,240,232,0.2); }
+    .values .sh-label { color: rgba(245,240,232,0.6); }
+    .values .sh-title { color: var(--cream); }
+
+    .values-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 3rem;
+    }
+    .val-item { border-top: 1px solid rgba(245,240,232,0.25); padding-top: 2rem; }
+    .val-num {
+      font-family: var(--mono);
+      font-size: 0.65rem;
+      letter-spacing: 0.15em;
+      color: rgba(245,240,232,0.5);
+      margin-bottom: 1rem;
+    }
+    .val-title {
+      font-family: var(--serif);
+      font-size: 1.6rem;
+      color: var(--cream);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.8rem;
+      line-height: 1.1;
+    }
+    .val-title em { font-style: italic; color: var(--yellow); }
+    .val-desc {
+      font-size: 0.88rem;
+      color: rgba(245,240,232,0.65);
+      line-height: 1.7;
+      font-weight: 300;
+    }
+
+    /* ━━━━━━━━━━━━━━━━━━━━━━
+       9. CLOSING
+    ━━━━━━━━━━━━━━━━━━━━━━ */
+    .closing {
+      background: var(--ink);
+      padding: 8rem 0;
+      text-align: center;
+    }
+    .closing-super {
+      font-family: var(--serif);
+      font-size: clamp(4rem, 10vw, 9rem);
+      font-weight: 900;
+      line-height: 0.9;
+      letter-spacing: -0.04em;
+      color: rgba(245,240,232,0.06);
+    }
+    .closing-main {
+      position: relative;
+      margin-top: -3rem;
+      font-family: var(--serif);
+      font-size: clamp(1.5rem, 3vw, 2.2rem);
+      color: var(--cream);
+      letter-spacing: -0.01em;
+    }
+    .closing-main em { color: var(--terra); font-style: italic; }
+    .closing-meta {
+      display: flex;
+      justify-content: center;
+      gap: 3rem;
+      margin-top: 4rem;
+      flex-wrap: wrap;
+    }
+    .cm-item {
+      font-family: var(--mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: rgba(245,240,232,0.3);
+    }
+    .cm-item strong {
+      display: block;
+      color: rgba(245,240,232,0.7);
+      font-weight: 500;
+      margin-bottom: 0.3rem;
+    }
+
+    /* ── REVEAL ── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.75s ease, transform 0.75s ease;
+    }
+    .reveal.visible { opacity:1; transform:translateY(0); }
+
+    /* ── RESPONSIVE ── */
+    @media(max-width: 900px) {
+      .story-grid, .type-grid, .app-row { grid-template-columns: 1fr; gap: 3rem; }
+      .logo-grid { grid-template-columns: repeat(2, 1fr); }
+      .monogram-row { grid-template-columns: repeat(2, 1fr); }
+      .process-steps { grid-template-columns: 1fr 1fr; }
+      .palette-cards { grid-template-columns: repeat(3, 1fr); }
+      .values-grid { grid-template-columns: 1fr; gap: 2rem; }
+      .app-row.reverse { direction: ltr; }
+      body { cursor: auto; }
+      #cursor { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Custom cursor -->
+  <div id="cursor"></div>
+
+  <!-- ══ 1. COVER ══ -->
+  <section class="cover">
+    <div class="cover-watermark">K</div>
+
+    <div class="cover-nav">
+      <div class="cover-tag">CMG 421 — Brand Identity</div>
+      <div class="cover-num">2025/2026</div>
+    </div>
+
+    <div class="cover-body">
+      <div class="cover-eyebrow">AI-Assisted Brand Identity</div>
+      <h1 class="cover-title">
+        KICHWA<br><em>STUDIO</em>
+      </h1>
+      <div class="cover-sub">
+        <p class="cover-desc">A complete visual identity system for a bold, African-owned Nairobi coworking space — developed through AI-assisted ideation and human creative refinement.</p>
+        <div class="cover-pill">
+          <span class="pill-dot"></span>
+          Brand System v1.0
+        </div>
+      </div>
+    </div>
+
+    <div class="cover-footer">
+      <div class="cover-scroll">
+        <div class="scroll-line"></div>
+        Scroll to explore
+      </div>
+      <div class="cover-tag">Keith Singi · GCA/036/2022</div>
+    </div>
+  </section>
+
+  <!-- ══ 2. BRAND STORY ══ -->
+  <section class="story">
+    <div class="container">
+      <div class="story-grid">
+        <div class="reveal">
+          <div class="story-label">01 — Origin</div>
+          <div class="story-index">01</div>
+          <div class="kiswahili-box">
+            <div class="kw-word">Kichwa</div>
+            <div class="kw-lang">Kiswahili · /ˈkiʧwa/</div>
+            <div class="kw-meaning"><em>noun.</em> Head; mind; intellect. The seat of thought, creativity, and leadership. In East African culture, the kichwa is the source of vision and wisdom.</div>
+          </div>
+        </div>
+        <div class="reveal">
+          <h2 class="story-heading">A space built<br>for bold <em>minds.</em></h2>
+          <p class="story-body">KICHWA STUDIO is a premium coworking space rooted in Nairobi's creative and tech ecosystem. It exists for the <strong>designers, developers, founders, and storytellers</strong> who are shaping East Africa's next chapter.</p>
+          <p class="story-body">The identity had to feel both <strong>intellectually rigorous and culturally alive</strong> — drawing from the weight of African tradition while speaking to a generation building futures in code, pixel, and concept.</p>
+          <p class="story-body">The brand was developed using AI ideation as a generative starting point, then refined through strategic design thinking to create a system that is <strong>coherent, bold, and unmistakably Kenyan.</strong></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ 3. LOGO SYSTEM ══ -->
+  <section class="logo-section">
+    <div class="container">
+      <div class="section-header section-header-dark reveal">
+        <div>
+          <div class="sh-label">02 — Logo System</div>
+          <h2 class="sh-title">The Mark</h2>
+        </div>
+      </div>
+    </div>
+
+    <!-- Full-bleed logo grid -->
+    <div class="logo-grid reveal">
+      <div class="logo-cell lc-dark">
+        <div class="logo-mark on-dark">
+          <div class="lm-symbol">K</div>
+          <div class="lm-wordmark">KICHWA<span class="lm-sub">Studio</span></div>
+        </div>
+        <span class="logo-cell-label" style="color:rgba(245,240,232,0.3)">Primary · Dark</span>
+      </div>
+      <div class="logo-cell lc-terra">
+        <div class="logo-mark on-terra">
+          <div class="lm-symbol">K</div>
+          <div class="lm-wordmark">KICHWA<span class="lm-sub">Studio</span></div>
+        </div>
+        <span class="logo-cell-label" style="color:rgba(245,240,232,0.4)">Terracotta</span>
+      </div>
+      <div class="logo-cell lc-cream">
+        <div class="logo-mark on-cream">
+          <div class="lm-symbol">K</div>
+          <div class="lm-wordmark">KICHWA<span class="lm-sub">Studio</span></div>
+        </div>
+        <span class="logo-cell-label" style="color:rgba(15,13,10,0.3)">Light</span>
+      </div>
+      <div class="logo-cell lc-yellow">
+        <div class="logo-mark on-yellow">
+          <div class="lm-symbol">K</div>
+          <div class="lm-wordmark">KICHWA<span class="lm-sub">Studio</span></div>
+        </div>
+        <span class="logo-cell-label" style="color:rgba(15,13,10,0.35)">Accent</span>
+      </div>
+      <div class="logo-cell lc-sage">
+        <div class="logo-mark on-sage">
+          <div class="lm-symbol">K</div>
+          <div class="lm-wordmark">KICHWA<span class="lm-sub">Studio</span></div>
+        </div>
+        <span class="logo-cell-label" style="color:rgba(245,240,232,0.4)">Sage</span>
+      </div>
+      <div class="logo-cell lc-mid">
+        <div class="logo-mark on-mid">
+          <div class="lm-symbol">K</div>
+          <div class="lm-wordmark">KICHWA<span class="lm-sub">Studio</span></div>
+        </div>
+        <span class="logo-cell-label" style="color:rgba(245,240,232,0.3)">Midnight</span>
+      </div>
+    </div>
+
+    <!-- Monogram -->
+    <div class="monogram-row reveal">
+      <div class="mono-cell"><span class="mono-letter ml-terra">K</span></div>
+      <div class="mono-cell"><span class="mono-letter ml-yellow" style="font-style:italic">K</span></div>
+      <div class="mono-cell"><span class="mono-letter ml-cream">K</span></div>
+      <div class="mono-cell"><span class="mono-letter ml-sage" style="font-style:italic">K</span></div>
+    </div>
+  </section>
+
+  <!-- ══ 4. COLOUR PALETTE ══ -->
+  <section class="palette-section">
+    <div class="container">
+      <div class="section-header reveal">
+        <div>
+          <div class="sh-label">03 — Colour</div>
+          <h2 class="sh-title" style="color:var(--ink)">Palette</h2>
+        </div>
+      </div>
+
+      <div class="palette-strip reveal">
+        <div class="ps-swatch" style="background:#0f0d0a">
+          <div class="ps-info"><span class="ps-name" style="color:#f5f0e8">Nairobi Night</span><span class="ps-hex" style="color:rgba(245,240,232,0.5)">#0f0d0a</span></div>
+        </div>
+        <div class="ps-swatch" style="background:#c4622d">
+          <div class="ps-info"><span class="ps-name" style="color:#f5f0e8">Laterite</span><span class="ps-hex" style="color:rgba(245,240,232,0.6)">#c4622d</span></div>
+        </div>
+        <div class="ps-swatch" style="background:#f0c040">
+          <div class="ps-info"><span class="ps-name" style="color:#0f0d0a">Savanna Sun</span><span class="ps-hex" style="color:rgba(15,13,10,0.55)">#f0c040</span></div>
+        </div>
+        <div class="ps-swatch" style="background:#7a9e7e">
+          <div class="ps-info"><span class="ps-name" style="color:#f5f0e8">Kikuyu Sage</span><span class="ps-hex" style="color:rgba(245,240,232,0.6)">#7a9e7e</span></div>
+        </div>
+        <div class="ps-swatch" style="background:#f5f0e8">
+          <div class="ps-info"><span class="ps-name" style="color:#0f0d0a">Bone</span><span class="ps-hex" style="color:rgba(15,13,10,0.45)">#f5f0e8</span></div>
+        </div>
+      </div>
+
+      <div class="palette-cards reveal">
+        <div class="pc">
+          <div class="pc-swatch" style="background:#0f0d0a"></div>
+          <div class="pc-info">
+            <div class="pc-name">Nairobi Night</div>
+            <div class="pc-hex">#0f0d0a</div>
+            <div class="pc-role">Primary background. Grounding, bold, authoritative.</div>
+          </div>
+        </div>
+        <div class="pc">
+          <div class="pc-swatch" style="background:#c4622d"></div>
+          <div class="pc-info">
+            <div class="pc-name">Laterite</div>
+            <div class="pc-hex">#c4622d</div>
+            <div class="pc-role">Brand hero colour. African earth, energy, warmth.</div>
+          </div>
+        </div>
+        <div class="pc">
+          <div class="pc-swatch" style="background:#f0c040"></div>
+          <div class="pc-info">
+            <div class="pc-name">Savanna Sun</div>
+            <div class="pc-hex">#f0c040</div>
+            <div class="pc-role">Accent. Brightness, optimism, intellect.</div>
+          </div>
+        </div>
+        <div class="pc">
+          <div class="pc-swatch" style="background:#7a9e7e"></div>
+          <div class="pc-info">
+            <div class="pc-name">Kikuyu Sage</div>
+            <div class="pc-hex">#7a9e7e</div>
+            <div class="pc-role">Supporting. Balance, growth, calm.</div>
+          </div>
+        </div>
+        <div class="pc">
+          <div class="pc-swatch" style="background:#f5f0e8; border:1px solid #e5e0d8"></div>
+          <div class="pc-info">
+            <div class="pc-name">Bone</div>
+            <div class="pc-hex">#f5f0e8</div>
+            <div class="pc-role">Light base. Paper, warmth, readability.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ 5. TYPOGRAPHY ══ -->
+  <section class="type-section">
+    <div class="container">
+      <div class="section-header reveal" style="border-bottom-color:var(--border)">
+        <div>
+          <div class="sh-label" style="color:var(--muted); font-family:var(--mono); font-size:0.68rem; letter-spacing:0.2em; text-transform:uppercase; margin-bottom:0.5rem">04 — Typography</div>
+          <h2 class="sh-title" style="font-family:var(--serif); font-size:clamp(1.8rem,3vw,2.5rem); color:var(--ink); letter-spacing:-0.02em">Type System</h2>
+        </div>
+      </div>
+
+      <div class="type-display reveal">
+        The mind is<br>
+        where <em>bold</em><br>
+        ideas <span>begin.</span>
+      </div>
+
+      <div class="type-grid">
+        <div class="type-specimen reveal">
+          <div class="ts-label">
+            <span>Display / Heading</span>
+            <span>Playfair Display</span>
+          </div>
+          <div class="ts-name">Playfair Display</div>
+          <div class="ts-sample-serif">Aa Bb Cc<br>1 2 3 4 5</div>
+          <div class="ts-weights">
+            <div class="tw"><span class="tw-sample" style="font-weight:700">Bold Heading Text</span><span class="tw-meta">700 · Headings</span></div>
+            <div class="tw"><span class="tw-sample" style="font-style:italic; font-weight:700">Italic Emphasis</span><span class="tw-meta">700i · Accent</span></div>
+            <div class="tw"><span class="tw-sample" style="font-weight:900">Black Weight</span><span class="tw-meta">900 · Display</span></div>
+          </div>
+        </div>
+        <div class="type-specimen reveal" style="transition-delay:0.1s">
+          <div class="ts-label">
+            <span>Body / Technical</span>
+            <span>IBM Plex Mono</span>
+          </div>
+          <div class="ts-name">IBM Plex Mono</div>
+          <div class="ts-sample-mono">Creative minds.<br>Technical souls.<br>African roots.</div>
+          <div class="ts-weights">
+            <div class="tw"><span class="tw-sample" style="font-family:var(--mono); font-weight:300; font-size:0.95rem">Light — for body copy</span><span class="tw-meta">300 · Body</span></div>
+            <div class="tw"><span class="tw-sample" style="font-family:var(--mono); font-weight:400; font-size:0.95rem">Regular — UI text</span><span class="tw-meta">400 · UI</span></div>
+            <div class="tw"><span class="tw-sample" style="font-family:var(--mono); font-weight:500; font-size:0.95rem">Medium — labels</span><span class="tw-meta">500 · Labels</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ 6. AI PROCESS ══ -->
+  <section class="process-section">
+    <div class="container">
+      <div class="section-header section-header-dark reveal" style="border-bottom-color:rgba(245,240,232,0.08)">
+        <div>
+          <div class="sh-label">05 — Process</div>
+          <h2 class="sh-title">AI-Assisted<br>Ideation</h2>
+        </div>
+      </div>
+
+      <div class="process-steps reveal">
+        <div class="ps-step">
+          <div class="ps-num">STEP 01</div>
+          <div class="ps-icon">🧠</div>
+          <div class="ps-title">Brand Research & Briefing</div>
+          <div class="ps-desc">Defined brand pillars: bold, African-owned, intellectually energising. Researched Nairobi's creative economy and competitor coworking spaces across East Africa.</div>
+          <span class="ps-tool">Manual Research</span>
+          <div class="ps-arrow">→</div>
+        </div>
+        <div class="ps-step">
+          <div class="ps-num">STEP 02</div>
+          <div class="ps-icon">⚡</div>
+          <div class="ps-title">AI Concept Generation</div>
+          <div class="ps-desc">Used Midjourney and Adobe Firefly to generate 4 concept directions — exploring mark-based logos, wordmarks, and abstract symbol systems inspired by African geometry.</div>
+          <span class="ps-tool">Midjourney · Firefly</span>
+          <div class="ps-arrow">→</div>
+        </div>
+        <div class="ps-step">
+          <div class="ps-num">STEP 03</div>
+          <div class="ps-icon">✦</div>
+          <div class="ps-title">Human Refinement</div>
+          <div class="ps-desc">Selected the strongest AI direction (serif monogram with structured wordmark). Refined in Illustrator — adjusting letterforms, spacing, and proportions by hand.</div>
+          <span class="ps-tool">Adobe Illustrator</span>
+          <div class="ps-arrow">→</div>
+        </div>
+        <div class="ps-step">
+          <div class="ps-num">STEP 04</div>
+          <div class="ps-icon">🎨</div>
+          <div class="ps-title">System Build</div>
+          <div class="ps-desc">Developed the full brand system: colour palette, typography, logo variations, and brand applications — ensuring coherence across all touchpoints.</div>
+          <span class="ps-tool">Illustrator · InDesign</span>
+        </div>
+      </div>
+
+      <!-- Prompt box -->
+      <div class="prompt-box reveal">
+        <div class="pb-header">
+          <div class="pb-dot" style="background:#ff6b6b"></div>
+          <div class="pb-dot" style="background:#ffd93d"></div>
+          <div class="pb-dot" style="background:#6bcb77"></div>
+          <span class="pb-title">Midjourney Prompt · Concept Direction 3 (Selected)</span>
+        </div>
+        <div class="pb-body">
+          <span class="prompt-key">prompt: </span><span class="prompt-val">"logo mark for a premium Nairobi coworking space called KICHWA STUDIO, serif letterform K, bold geometric, inspired by East African craft patterns, terracotta and black colour palette, clean vector, professional brand identity, white background"</span><br><br>
+          <span class="prompt-key">--ar </span><span class="prompt-val">1:1</span> &nbsp;
+          <span class="prompt-key">--style </span><span class="prompt-val">raw</span> &nbsp;
+          <span class="prompt-key">--v </span><span class="prompt-val">6</span><br><br>
+          <span style="color:rgba(245,240,232,0.3); font-size:0.75rem">↳ Selected from 4 generated directions. Refined letterform proportions manually in Illustrator. Adjusted weight, removed AI artefacts, rebuilt as clean vector. Added wordmark and sub-brand type system.</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ 7. BRAND APPLICATIONS ══ -->
+  <section class="applications">
+    <div class="container">
+      <div class="section-header reveal" style="border-bottom-color:var(--border)">
+        <div>
+          <div class="sh-label" style="color:var(--muted); font-family:var(--mono); font-size:0.68rem; letter-spacing:0.2em; text-transform:uppercase; margin-bottom:0.5rem">06 — Applications</div>
+          <h2 class="sh-title" style="font-family:var(--serif); font-size:clamp(1.8rem,3vw,2.5rem); color:var(--ink); letter-spacing:-0.02em">Brand in the World</h2>
+        </div>
+      </div>
+
+      <!-- Business cards -->
+      <div class="app-row reveal">
+        <div>
+          <div style="display:grid; gap:1.5rem;">
+            <div class="biz-card bc-dark">
+              <div class="bc-watermark">K</div>
+              <div class="bc-logo-area">
+                <div class="bc-symbol">K</div>
+                <div class="bc-name">KICHWA<br><span style="font-family:var(--mono); font-size:0.5rem; letter-spacing:0.15em; font-weight:300; opacity:0.5">STUDIO</span></div>
+              </div>
+              <div class="bc-contact">
+                <div class="bc-person">Keith Singi</div>
+                <div class="bc-role">Creative Director</div>
+                <div class="bc-details">
+                  keith@kichwa.co.ke<br>
+                  +254 707249973<br>
+                  Westlands, Nairobi
+                </div>
+              </div>
+            </div>
+            <div class="biz-card bc-terra">
+              <div class="bc-watermark">K</div>
+              <div class="bc-logo-area">
+                <div class="bc-symbol">K</div>
+                <div class="bc-name">KICHWA<br><span style="font-family:var(--mono); font-size:0.5rem; letter-spacing:0.15em; font-weight:300; opacity:0.6">STUDIO</span></div>
+              </div>
+              <div class="bc-contact">
+                <div class="bc-person">Amina Kimani</div>
+                <div class="bc-role">Head of Community</div>
+                <div class="bc-details">
+                  amina@kichwa.co.ke<br>
+                  +254 711 987 654<br>
+                  kichwa.co.ke
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="app-info">
+          <div class="app-tag">Business Cards</div>
+          <h3 class="app-heading">Two sides of the same bold identity.</h3>
+          <p class="app-body">The dark and terracotta card variants give team members a choice while maintaining strict brand coherence. The oversized K watermark creates visual depth and reinforces the monogram as a recognisable brand element.</p>
+        </div>
+      </div>
+
+      <!-- Social banner -->
+      <div class="app-row reverse reveal">
+        <div class="app-info" style="direction:ltr">
+          <div class="app-tag">Social Media Banner</div>
+          <h3 class="app-heading">Presence on every platform.</h3>
+          <p class="app-body">The LinkedIn and Twitter/X profile banner applies the full brand language — ink background, terracotta accent gradient, Playfair display typography, and key brand metrics to communicate credibility and scale at a glance.</p>
+        </div>
+        <div style="direction:ltr">
+          <div class="social-banner">
+            <div class="sb-decor"></div>
+            <div class="sb-left">
+              <div class="sb-logo-big">KICHWA<br>STUDIO</div>
+              <div class="sb-tagline">Where bold minds work · Nairobi</div>
+            </div>
+            <div class="sb-right">
+              <div class="sb-stat">
+                <div class="sb-num">500+</div>
+                <div class="sb-lbl">Members</div>
+              </div>
+              <div class="sb-divider"></div>
+              <div class="sb-stat">
+                <div class="sb-num">3</div>
+                <div class="sb-lbl">Locations</div>
+              </div>
+              <div class="sb-divider"></div>
+              <div class="sb-stat">
+                <div class="sb-num">∞</div>
+                <div class="sb-lbl">Ideas</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ 8. VALUES ══ -->
+  <section class="values">
+    <div class="container">
+      <div class="section-header reveal">
+        <div>
+          <div class="sh-label">07 — Brand Values</div>
+          <h2 class="sh-title">What KICHWA<br>stands for</h2>
+        </div>
+      </div>
+      <div class="values-grid">
+        <div class="val-item reveal">
+          <div class="val-num">01 ——</div>
+          <h3 class="val-title">Bold <em>Intellect</em></h3>
+          <p class="val-desc">We believe the best ideas come from minds that are challenged, stimulated, and surrounded by other exceptional thinkers. KICHWA is designed to make thinking feel electric.</p>
+        </div>
+        <div class="val-item reveal" style="transition-delay:0.1s">
+          <div class="val-num">02 ——</div>
+          <h3 class="val-title">African <em>Roots</em></h3>
+          <p class="val-desc">Built in Nairobi, for Nairobi. KICHWA doesn't borrow aesthetics — it draws from the depth of East African visual culture, language, and community values.</p>
+        </div>
+        <div class="val-item reveal" style="transition-delay:0.2s">
+          <div class="val-num">03 ——</div>
+          <h3 class="val-title">Creative <em>Courage</em></h3>
+          <p class="val-desc">We make space for work that matters — for founders taking risks, designers pushing boundaries, and developers building solutions Africa actually needs.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ 9. CLOSING ══ -->
+  <section class="closing">
+    <div class="container">
+      <div class="closing-super reveal">KICHWA</div>
+      <div class="closing-main reveal">Brand Identity System — <em>Complete.</em></div>
+      <div class="closing-meta reveal">
+        <div class="cm-item"><strong>Student</strong>Keith Singi</div>
+        <div class="cm-item"><strong>Reg. No</strong>GCA/036/2022</div>
+        <div class="cm-item"><strong>Course</strong>CMG 421</div>
+        <div class="cm-item"><strong>Week</strong>05 — Brand Identity</div>
+        <div class="cm-item"><strong>Tools Used</strong>Midjourney · Firefly · Illustrator</div>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    // Custom cursor
+    const cursor = document.getElementById('cursor');
+    document.addEventListener('mousemove', e => {
+      cursor.style.left = e.clientX + 'px';
+      cursor.style.top  = e.clientY + 'px';
+    });
+    document.querySelectorAll('a, button, .ps-swatch, .feat-card, .val-item').forEach(el => {
+      el.addEventListener('mouseenter', () => cursor.classList.add('big'));
+      el.addEventListener('mouseleave', () => cursor.classList.remove('big'));
+    });
+
+    // Scroll reveal
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+    }, { threshold: 0.08 });
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
